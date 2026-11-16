@@ -475,7 +475,7 @@ let lt=null;
 let lsc="";
 function render(){const y0=window.scrollY,sk=tab+"|"+(tab==="more"?mSec:""),s0=[...document.querySelectorAll(".scr")].map(e=>e.scrollTop);pvApply();
   cm={};S.C.forEach(c=>cm[c.i]=c);
-  $("#nav").innerHTML=tabs.map(([k,n,i])=>`<button class="${k===tab?"on":""}${k==="add"?" nadd":""}" title="${n}" aria-label="${n}" onclick="go('${k}')">${ic(i,24)}</button>`).join("")+`<button title="${PV?"Mostra i valori":"Nascondi i valori"}" aria-label="${PV?"Mostra i valori":"Nascondi i valori"}"${PV?` style="color:var(--acc)"`:""} onclick="pvTog()">${ic(PV?"eyeoff":"eye",24)}</button>`;
+  $("#nav").innerHTML=tabs.map(([k,n,i])=>`<button class="${k===tab?"on":""}${k==="add"?" nadd":""}" title="${n}" aria-label="${n}" onclick="${k==="add"?"fabAdd()":`go('${k}')`}">${ic(i,24)}</button>`).join("")+`<button title="${PV?"Mostra i valori":"Nascondi i valori"}" aria-label="${PV?"Mostra i valori":"Nascondi i valori"}"${PV?` style="color:var(--acc)"`:""} onclick="pvTog()">${ic(PV?"eyeoff":"eye",24)}</button>`;
   ch.forEach(c=>c.destroy());ch=[];
   ({home:vHome,add:vAdd,list:vList,rep:vRep,acc:vAcc,more:vMore})[tab]();fabSync();tcSync();
   if(tab==="acc")ptDraw();if(tab==="rep")ctDraw();if(tab==="home"){document.querySelectorAll("[data-keep]").forEach(b=>[...b.children].forEach((e,i)=>{if(i>=+b.dataset.keep)e.style.display="none"}));ptMini();m12Draw()}
