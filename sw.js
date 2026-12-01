@@ -1,4 +1,4 @@
-// Cassetto â€“ service worker. Incrementa VERSIONE a ogni aggiornamento dell'app.
+// Cassetto – service worker. Incrementa VERSIONE a ogni aggiornamento dell'app.
 const VERSIONE = "financial-v86";
 const BASE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 const ESTERNI = [
@@ -26,7 +26,7 @@ self.addEventListener("fetch", e => {
   const consentito = proprio || url.hostname === "cdnjs.cloudflare.com" ||
     url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   if (!consentito) return; // niente cache per altri host (es. API Google in futuro)
-  // Pagina e file propri: rete prima (cosÃ¬ gli aggiornamenti arrivano), cache se offline.
+  // Pagina e file propri: rete prima (così gli aggiornamenti arrivano), cache se offline.
   // Librerie e font: cache prima.
   if (proprio) {
     e.respondWith(fetch(e.request).then(r => {
